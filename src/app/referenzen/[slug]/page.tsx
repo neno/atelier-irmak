@@ -115,7 +115,7 @@ async function RugPage({ params }: { params: { slug: string } }) {
                     </p>
                     <p className='sm:flex gap-4'>
                       <Button
-                        path='mailto:atelier-irmak.ch'
+                        path='mailto:info@atelier-irmak.ch'
                         className='mt-8 flex flex-1 justify-center items-center gap-2 hover:bg-primary-light'
                       >
                         <Icon
