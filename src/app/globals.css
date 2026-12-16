@@ -84,6 +84,10 @@ h3 {
   display: inline;
 }
 
+.richText a {
+  @apply underline underline-offset-4;
+}
+
 .richText p:empty {
   display: none;
 }
