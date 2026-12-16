@@ -1,4 +1,21 @@
-@import url("https://use.typekit.net/cnq3ltd.css");
+/* Fallbacks with the metrics of IvyMode Light, so that titles do not shift when the font arrives. */
+@font-face {
+  font-family: "ivymode-fallback-arial";
+  src: local("Arial");
+  size-adjust: 94.2%;
+  ascent-override: 110.4%;
+  descent-override: 29.1%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "ivymode-fallback-roboto";
+  src: local("Roboto Light"), local("Roboto");
+  size-adjust: 96.7%;
+  ascent-override: 107.6%;
+  descent-override: 28.3%;
+  line-gap-override: 0%;
+}
 
 @tailwind base;
 @tailwind components;

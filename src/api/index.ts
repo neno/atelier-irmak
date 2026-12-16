@@ -21,6 +21,9 @@ const headers = (preview: boolean) => ({
   'Content-Type': 'application/json',
 });
 
+// Seconds until a cached response is refreshed in the background
+const REVALIDATE = 3600;
+
 async function fetchData<T>(query: string, preview = false) {
   try {
     const url =
@@ -29,17 +32,25 @@ async function fetchData<T>(query: string, preview = false) {
       method: 'POST',
       headers: headers(preview),
       body: JSON.stringify({ query }),
-      cache: 'no-cache',
+      ...(preview
+        ? { cache: 'no-store' as const }
+        : { next: { revalidate: REVALIDATE } }),
     });
 
     if (!result.ok) {
-      throw result;
+      throw new Error(`Contentful responded with status ${result.status}`);
     }
 
-    const { data } = await result.json();
+    const { data, errors } = await result.json();
+    if (!data) {
+      throw new Error(`Contentful returned no data: ${JSON.stringify(errors)}`);
+    }
     return data;
   } catch (error) {
     console.error(error);
+    // Rethrow, otherwise a failed request would be cached as an empty page or a
+    // 404. When a revalidation throws, the last good page stays online.
+    throw error;
   }
 }
 
@@ -73,39 +84,23 @@ export async function fetchRugCollectionSitemapData(): Promise<IRugCollectionSit
 }
 
 export async function fetchPageContentItemsBySlug(slug: string): Promise<PageContentType[] | undefined> {
-  try {
-    const query = pageQuery(slug);
-    const data = await fetchData(query);
-    // return data;
-    return data.pageCollection?.items?.[0]?.contentContainerCollection.items ?? undefined;
-  } catch (error) {
-    console.error(error);
-  }
+  const data = await fetchData(pageQuery(slug));
+  return data.pageCollection?.items?.[0]?.contentContainerCollection.items ?? undefined;
 }
 
 export async function fetchPageMetadataBySlug(slug: string): Promise<IPageMetadata | undefined> {
-  try {
-    const query = pageQuery(slug);
-    const data = await fetchData(query);
+  const data = await fetchData(pageQuery(slug));
 
-    if (!data.pageCollection?.items?.[0]) return undefined;
+  if (!data.pageCollection?.items?.[0]) return undefined;
 
-    const { metadata, title } = data.pageCollection?.items?.[0];
-    return {title, ...metadata};
-
-  } catch (error) {
-    console.error(error);
-  }
+  const { metadata, title } = data.pageCollection?.items?.[0];
+  return {title, ...metadata};
 }
 
 export async function fetchNavigationItems(): Promise<INavigationItem[] | undefined> {
-  try {
-    const data = await fetchData<INavigationItem[]>(navigationQuery);
-    const { items } = data.navigationCollection?.items[0].navigationItemsCollection;
-    return items;
-  } catch (error) {
-    console.error(error);
-  }
+  const data = await fetchData<INavigationItem[]>(navigationQuery);
+  const { items } = data.navigationCollection?.items[0].navigationItemsCollection;
+  return items;
 }
 
 export async function fetchEntryById(id: string, preview: boolean) : Promise<IEntry | undefined> {

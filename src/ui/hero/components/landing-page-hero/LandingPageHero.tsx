@@ -2,13 +2,10 @@ import { FC, PropsWithChildren } from "react";
 import { HeroProps } from "@/schema/types";
 import clsxm from "@/lib/clsxm";
 import { NextImage } from "@/ui/NextImage";
-import {
-  CloudinaryImage,
-  CloudinaryImage as CloudinaryImageComponent,
-} from "@/ui/CloudinaryImage";
 import { Container } from "@/ui/Container";
 import { HeroSlider } from "../hero-slider/Slider";
 import Link from "next/link";
+import { CloudinaryHeroImage } from "./CloudinaryHeroImage";
 
 const isImageHero = (props: HeroProps) => {
   return !!props.image && !props.cloudinaryImage;
@@ -66,6 +63,7 @@ const ImageHero: FC<Pick<HeroProps, "image">> = ({ image }) => {
       height={image.height}
       alt={image.description}
       priority={true}
+      quality={60}
       className={clsxm(
         "aspect-square md:aspect-[2/1] object-cover object-center"
       )}
@@ -97,17 +95,7 @@ export const LandingPageHero: FC<HeroProps> = (props) => {
     }
     return (
       <LandingPageHeroContainer title={title} linkToPage={props.linkToPage}>
-        <CloudinaryImage
-          url={cldImage.url}
-          publicId={cldImage.public_id}
-          width={cldImage.width}
-          height={cldImage.height}
-          alt=""
-          priority={true}
-          className={clsxm(
-            "aspect-square md:aspect-[2/1] object-cover object-center"
-          )}
-        />
+        <CloudinaryHeroImage image={cldImage} focus={props.gravity} />
       </LandingPageHeroContainer>
     );
   }

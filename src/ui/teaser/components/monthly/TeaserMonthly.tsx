@@ -22,7 +22,10 @@ export const TeaserMonthly: FC<ITeaser> = ({ title, image, text, link }) => {
               'relative border-[1rem] border-white aspect-[4/3] shadow-xl shadow-slate-300 rounded'
             )}
           >
-            <TeaserImage image={image} />
+            <TeaserImage
+              image={image}
+              sizes='(min-width: 1536px) 720px, (min-width: 1280px) 592px, (min-width: 1024px) 464px, (min-width: 768px) 336px, calc(100vw - 4rem)'
+            />
           </div>
           <div
             className={clsxm(

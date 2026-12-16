@@ -23,7 +23,7 @@ export const Button: FC<IButtonProps> = ({
       'bg-primary text-white': type === 'primary',
     },
     {
-      'px-0 text-light underline underline-offset-8 hover:text-primary font-normal': type === 'ghost',
+      'px-0 text-primary-light underline underline-offset-8 hover:text-primary font-normal': type === 'ghost',
     },
     className
   );

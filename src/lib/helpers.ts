@@ -11,6 +11,15 @@ export const imageWidth = (
   return Math.round((imageWidth * sliderHeight) / imageHeight);
 };
 
+/**
+ * How much wider than its box an `object-cover` image is rendered. Needed for
+ * `sizes`, which describes the rendered image and not the visible box.
+ */
+export const coverScale = (
+  image: { width: number; height: number },
+  boxRatio: number
+): number => Math.max(1, image.width / image.height / boxRatio);
+
 export function t(key: string): string {
   const translation = (i18n as Record<string, string>)[key];
   return translation ?? "";

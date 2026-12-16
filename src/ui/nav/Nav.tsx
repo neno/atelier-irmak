@@ -1,5 +1,3 @@
-'use server';
-
 import { fetchNavigationItems } from '@/api';
 import clsxm from '@/lib/clsxm';
 import { Container } from '@/ui/Container';
