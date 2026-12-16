@@ -7,6 +7,15 @@ const nextConfig = {
   experimental: {
     serverActions: true,
   },
+  async redirects() {
+    return [
+      {
+        source: "/wir-feiern",
+        destination: "/jubilaeum-40-jahre-atelier-irmak",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {
