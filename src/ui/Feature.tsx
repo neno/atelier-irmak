@@ -29,7 +29,7 @@ export const Feature: FC<FeatureProps> = ({
       </div>
     </div>
     <header>
-    <h3 className='mt-2'>{title}</h3>
+    <h2 className='mt-2 !text-2xl'>{title}</h2>
     </header>
     <p className='flex-1 font-normal'>
       {text}
@@ -37,7 +37,9 @@ export const Feature: FC<FeatureProps> = ({
     { page && page.slug && (
         <>
         <br />
-        <Button path={`/${page.slug}`} type='ghost'>Mehr</Button>
+        <Button path={`/${page.slug}`} type='ghost'>
+          Mehr<span className='sr-only'> über {title}</span>
+        </Button>
         </>
     )}
       </p>

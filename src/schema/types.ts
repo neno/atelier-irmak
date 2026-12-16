@@ -85,6 +85,7 @@ export interface IHero extends IPageContent {
   sys: SysIdType;
   image: IAsset;
   cloudinaryImage?: CloudinaryImage[];
+  gravity?: string[] | null;
   focalPoint?: {
     x: number;
     y: number;
@@ -125,6 +126,7 @@ export type HeroProps = {
   };
   image: IAsset;
   cloudinaryImage?: CloudinaryImage[];
+  gravity?: string[] | null;
   focalPoint?: {
     x: number;
     y: number;

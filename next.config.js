@@ -7,6 +7,14 @@ const nextConfig = {
   experimental: {
     serverActions: true,
   },
+  async rewrites() {
+    return [
+      {
+        source: "/cloudinary/:path*",
+        destination: `https://res.cloudinary.com/${process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME}/image/upload/:path*`,
+      },
+    ];
+  },
   images: {
     domains: ["images.ctfassets.net", "res.cloudinary.com"],
     formats: ["image/avif", "image/webp"],

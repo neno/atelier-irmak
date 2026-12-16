@@ -46,7 +46,8 @@ export async function generateStaticParams() {
   const { pageCollection } = await fetchPageCollectionPaths();
 
   return pageCollection.items
-    .filter(({ slug }) => !!slug)
+    // The homepage has its own route (src/app/page.tsx)
+    .filter(({ slug }) => !!slug && slug !== "/")
     .map(({ slug }) => ({
       slug,
     }));

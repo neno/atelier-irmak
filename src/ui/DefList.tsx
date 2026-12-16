@@ -18,7 +18,7 @@ export const DefList: FC<DefListProps> = ({ items, sorting }) => {
         .filter((key) => filteredKeys.includes(key))
         .map((key) => (
           <React.Fragment key={key}>
-            <dt className='font-bold font-title text-light sm:col-span-1'>
+            <dt className='font-bold font-title text-slate-300 sm:col-span-1'>
               {rugTranslations[key as keyof RugTranslationsType]}
             </dt>
             <dd className='mb-4 sm:col-span-3'>

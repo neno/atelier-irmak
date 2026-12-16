@@ -10,7 +10,12 @@ module.exports = {
         '3/4': '3 / 4',
       },
       fontFamily: {
-        title: ['ivymode', 'sans-serif'],
+        title: [
+          'ivymode',
+          'ivymode-fallback-arial',
+          'ivymode-fallback-roboto',
+          'sans-serif',
+        ],
       },
     },
     colors: {

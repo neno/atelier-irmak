@@ -6,7 +6,7 @@ export const Footer = () => {
     <div className="w-full relative bg-primary-dark text-white">
       <div className="mx-auto container lg:grid lg:grid-cols-2">
         <article className="footer-address px-4 py-12">
-          <h3 className="my-8 text-3xl text-light">Adresse</h3>
+          <h2 className="my-8 text-3xl text-light">Adresse</h2>
           <a
             href="https://maps.app.goo.gl/xQi25HPjdyEMqgXZA"
             target="_blank"
@@ -52,7 +52,7 @@ export const Footer = () => {
         </article>
 
         <article className="footer-address px-4 py-12">
-          <h3 className="my-8 text-3xl text-light">Öffnungszeiten</h3>
+          <h2 className="my-8 text-3xl text-light">Öffnungszeiten</h2>
           <ul>
             <li>
               <time itemProp="openingHours" dateTime="Mo 14:00-18:30">

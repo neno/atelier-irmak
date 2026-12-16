@@ -33,7 +33,8 @@ export const TopicPageHero: FC<Pick<IHero, 'title' | 'image'>> = ({
               'w-full h-full object-cover object-bottom',
               aspectRatio
             )}
-            sizes='(min-width: 640px) 30vw, (min-width: 1280px) 500px, 100vw'
+            priority={true}
+            sizes='(min-width: 1536px) 376px, (min-width: 1280px) 312px, (min-width: 1024px) 248px, 25vw'
           />
         </div>
         <div
